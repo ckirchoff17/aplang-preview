@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP English Language & Composition — Summer Preview Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --parchment: #faf7f2;
+  --ink: #1a1612;
+  --ink-muted: #5c5448;
+  --ink-faint: #a09888;
+  --teal: #1a5c52;
+  --teal-light: #e8f5f3;
+  --teal-border: #4a9b8e;
+  --gold: #b07d2e;
+  --gold-light: #fdf5e6;
+  --navy: #1b2e4a;
+  --navy-light: #e8edf5;
+  --forest: #2a4a2e;
+  --forest-light: #eaf2eb;
+  --border: rgba(26,92,82,0.15);
+  --border-med: rgba(26,92,82,0.25);
+  --page: #f4f1eb;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--page);
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── Layout ── */
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  background: var(--navy);
+  padding: 2rem 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-brand {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  margin-bottom: 1.5rem;
+}
+.sidebar-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 6px;
+}
+.sidebar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+}
+.sidebar-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 4px;
+  font-style: italic;
+}
+.sidebar-nav { flex: 1; }
+.sidebar-section-label {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  padding: 0 1.5rem;
+  margin-bottom: 4px;
+}
+.sidebar-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+.sidebar-btn:hover { background: rgba(255,255,255,0.07); }
+.sidebar-btn.active { background: rgba(255,255,255,0.12); border-right: 2px solid var(--teal-border); }
+.sidebar-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.35);
+  min-width: 18px;
+}
+.sidebar-btn.active .sidebar-num { color: var(--teal-border); }
+.sidebar-unit-name {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.3;
+}
+.sidebar-btn.active .sidebar-unit-name { color: #fff; }
+.sidebar-period {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+}
+.sidebar-btn.active .sidebar-period { color: rgba(255,255,255,0.5); }
+.sidebar-footer {
+  padding: 1.5rem 1.5rem 0;
+  border-top: 0.5px solid rgba(255,255,255,0.1);
+  margin-top: auto;
+}
+.sidebar-footer p {
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  line-height: 1.5;
+}
+
+/* ── Main ── */
+.main {
+  background: var(--parchment);
+  padding: 3rem 3.5rem;
+  max-width: 760px;
+}
+
+/* ── Cover ── */
+.cover {
+  padding: 1rem 0 3rem;
+}
+.cover-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1rem;
+}
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cover-rule {
+  width: 80px;
+  height: 3px;
+  background: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.cover-intro {
+  font-size: 16px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  font-weight: 300;
+  max-width: 540px;
+  margin-bottom: 2rem;
+}
+.cover-banner {
+  background: var(--navy);
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 2.5rem;
+}
+.cover-banner-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+.cover-banner-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.65; font-weight: 300; }
+.cover-banner-text strong { color: #fff; font-weight: 500; display: block; margin-bottom: 4px; font-size: 15px; }
+.cover-units-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cover-unit-card {
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 3px solid var(--teal-border);
+}
+.cover-unit-card:hover { background: var(--teal-light); border-left-color: var(--teal); }
+.cover-unit-card-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  color: var(--teal);
+  margin-bottom: 3px;
+}
+.cover-unit-card-title {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.cover-unit-card-period {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 3px;
+}
+
+/* ── Unit Panel ── */
+.unit-panel { display: none; }
+.unit-panel.active { display: block; }
+
+.unit-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 0.5px solid var(--border-med);
+}
+.unit-num-large {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  font-weight: 700;
+  color: var(--teal);
+  opacity: 0.2;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.unit-meta-block {}
+.unit-period-badge {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+.unit-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  border-bottom: 0.5px solid var(--border-med);
+  margin-bottom: 2rem;
+}
+.tab-btn {
+  font-size: 13px;
+  font-family: 'Source Serif 4', serif;
+  color: var(--ink-faint);
+  padding: 9px 20px 11px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 1rem;
+}
+
+/* ── Concepts ── */
+.concepts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+.concept-card {
+  background: #fff;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--teal-border);
+}
+.concept-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.concept-card p {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ── Timeline ── */
+.timeline-list { margin-bottom: 2rem; }
+.timeline-row {
+  display: flex;
+  gap: 0;
+  align-items: flex-start;
+}
+.timeline-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  min-width: 72px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.timeline-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal-border);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.timeline-connector {
+  width: 1px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--border-med);
+  margin-top: 4px;
+}
+.timeline-event {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  font-weight: 300;
+  padding: 0 0 18px 12px;
+}
+
+/* ── Figures ── */
+.figures-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+.figure-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.figure-pill:hover { background: var(--teal-light); border-color: var(--teal-border); }
+.figure-pill.open { background: var(--teal-light); border-color: var(--teal); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.figure-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.figure-name {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 400;
+}
+.figure-detail {
+  display: none;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  font-weight: 300;
+  padding: 14px 16px;
+  background: var(--teal-light);
+  border: 0.5px solid var(--teal);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  margin-bottom: 2px;
+}
+.figure-detail.visible { display: block; }
+.figure-detail strong { color: var(--ink); font-weight: 500; }
+
+/* ── Quiz ── */
+.quiz-q { margin-bottom: 2rem; }
+.quiz-q-text {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  background: #fff;
+  border: 0.5px solid var(--border-med);
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Source Serif 4', serif;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  transition: all 0.15s;
+}
+.quiz-option:hover:not(.disabled) { background: var(--teal-light); border-color: var(--teal-border); }
+.quiz-option.disabled { cursor: default; }
+.quiz-option.correct { background: var(--forest-light); border-color: var(--forest); color: var(--forest); }
+.quiz-option.reveal-correct { background: var(--forest-light); border-color: var(--forest); color: var(--forest); opacity: 0.7; }
+.quiz-option.incorrect { background: #fdecea; border-color: #c0392b; color: #922b21; }
+.quiz-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  min-width: 18px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.quiz-explain {
+  display: none;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  font-weight: 300;
+  font-style: italic;
+  padding: 12px 16px;
+  background: var(--gold-light);
+  border: 0.5px solid rgba(176,125,46,0.3);
+  border-radius: 7px;
+  margin-top: 10px;
+}
+.quiz-explain.visible { display: block; }
+
+/* ── Prev/Next ── */
+.prev-next {
+  display: flex;
+  gap: 12px;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 0.5px solid var(--border-med);
+}
+.nav-btn {
+  padding: 9px 20px;
+  background: transparent;
+  border: 0.5px solid var(--border-med);
+  border-radius: 6px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-btn:hover:not(:disabled) { background: var(--teal-light); color: var(--teal); border-color: var(--teal-border); }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-eyebrow">AP Exam Prep</div>
+      <div class="sidebar-title">AP English Language & Composition</div>
+      <div class="sidebar-sub">Summer Preview Workbook</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label" style="margin-bottom:10px;">Overview</div>
+      <button class="sidebar-btn active" id="sidebar-cover" onclick="showPage('cover', this)">
+        <span class="sidebar-num">⌂</span>
+        <div>
+          <div class="sidebar-unit-name">Course Overview</div>
+          <div class="sidebar-period">Start Here</div>
+        </div>
+      </button>
+      <div class="sidebar-section-label" style="margin-top:1rem;margin-bottom:6px;">Units</div>
+      <div id="sidebarUnits"></div>
+    </div>
+    <div class="sidebar-footer">
+      <p>AP® English Language & Composition. Content aligned with College Board course framework. For summer self-study and preview use.</p>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Cover Page -->
+    <div id="page-cover">
+      <div class="cover">
+        <div class="cover-eyebrow">Summer Preview · AP English Language & Composition</div>
+        <h1>Read. Analyze.<br>Argue. Write.</h1>
+        <div class="cover-rule"></div>
+        <p class="cover-intro">This workbook previews the six core units of AP English Language & Composition — the concepts, rhetorical strategies, landmark texts, and AP-style questions that will define your year. Use it this summer to arrive on day one ready to think and write like a rhetorician.</p>
+
+        <div class="cover-banner">
+          <div class="cover-banner-icon">✍️</div>
+          <div class="cover-banner-text">
+            <strong>What AP Lang is really about</strong>
+            AP English Language & Composition is not just a writing class — it's a course in how language works to persuade, inform, and move audiences. You'll read nonfiction across centuries and genres, analyze the rhetorical choices writers make, and practice writing arguments of your own. The exam tests reading, analysis, and three essay types: synthesis, rhetorical analysis, and argument.
+          </div>
+        </div>
+
+        <div id="coverGrid" class="cover-units-grid"></div>
+      </div>
+    </div>
+
+    <!-- Unit Panels -->
+    <div id="unitPanels"></div>
+  </main>
+</div>
+
+<script>
+const units = [
+  {
+    number: "I", roman: "I",
+    period: "The Foundation",
+    title: "Rhetorical Situation & Exigence",
+    concepts: [
+      { title: "The Rhetorical Situation", text: "Every act of communication occurs in a context — a rhetorical situation. The SOAPS framework (Subject, Occasion, Audience, Purpose, Speaker) helps you map the forces shaping any text. Understanding why a text exists is the first step to analyzing how it works." },
+      { title: "Exigence", text: "Exigence is the problem, need, or urgency that calls a text into being. Rhetorician Lloyd Bitzer defined it as 'an imperfection marked by urgency.' Without exigence, there is no reason to write. Identifying it anchors every analysis you'll do in AP Lang." },
+      { title: "Audience & Purpose", text: "Effective writers imagine specific audiences and calibrate their choices accordingly. Purpose — to inform, persuade, entertain, or express — shapes every decision from diction to structure. AP readers will ask you to analyze how writers address their audiences." },
+      { title: "Speaker & Persona", text: "The speaker is not always the author. A persona is a crafted voice a writer adopts. Analyzing the speaker's credibility, tone, and relationship to audience is essential to AP rhetorical analysis. Consider: what impression does the speaker want to create?" }
+    ],
+    timeline: [
+      { year: "~350 BCE", event: "<strong>Aristotle's Rhetoric</strong> — the foundational taxonomy of persuasion: ethos, pathos, logos. Still the backbone of AP Lang vocabulary." },
+      { year: "1968", event: "<strong>Lloyd Bitzer, 'The Rhetorical Situation'</strong> — defines exigence, audience, and constraints as the three constituents of any rhetorical event." },
+      { year: "1972", event: "<strong>Richard Vatz responds</strong> with 'The Myth of the Rhetorical Situation,' arguing rhetors create exigence rather than merely respond to it — a debate still alive in composition theory." },
+      { year: "2000s", event: "<strong>SOAPS / DIDLS / SOAPSTone frameworks</strong> become standard AP classroom tools for close reading of nonfiction texts." },
+      { year: "Today", event: "<strong>Digital rhetorical situations</strong> — social media, podcasts, and video essays expand the definition of 'text' and audience to global scale." }
+    ],
+    figures: [
+      { initials: "AR", name: "Aristotle", note: "Ancient Greek philosopher whose Rhetoric (c. 350 BCE) established ethos (credibility), pathos (emotion), and logos (logic) as the three modes of persuasion. These three appeals remain the central vocabulary of AP Lang analysis." },
+      { initials: "LB", name: "Lloyd Bitzer", note: "Rhetorical theorist who in 1968 defined the 'rhetorical situation' — arguing that rhetoric is fundamentally a response to a situation rather than the mere exercise of skill. His framework of exigence, audience, and constraints is foundational to AP Lang." },
+      { initials: "SS", name: "Sojourner Truth", note: "Abolitionist and women's rights activist whose 1851 'Ain't I a Woman?' speech is a masterclass in situational rhetoric — adapting tone, evidence, and persona to a hostile audience in real time." },
+      { initials: "FD", name: "Frederick Douglass", note: "Escaped enslaved person and abolitionist whose Narrative (1845) and speeches demonstrate extraordinary command of persona, audience awareness, and the use of personal testimony as logos and pathos simultaneously." }
+    ],
+    questions: [
+      { q: "The 'exigence' of a rhetorical situation is best defined as:", opts: ["The audience's educational background and prior knowledge", "The urgent problem or imperfection that calls a text into being", "The speaker's personal credibility and professional credentials", "The stylistic devices employed in a text's opening paragraph"], answer: 1, explain: "Bitzer defined exigence as 'an imperfection marked by urgency' — the circumstance that makes communication necessary. Without exigence, there's no motivation to speak or write. On AP exams, identifying exigence grounds your analysis in why the text exists." },
+      { q: "A writer who crafts a persona that is different from her own identity is primarily manipulating which element of the rhetorical situation?", opts: ["Logos — the logical structure of her argument", "Speaker — the voice and ethos projected to the audience", "Occasion — the time and place of the rhetorical act", "Subject — the topic being addressed in the text"], answer: 1, explain: "Persona is a constructed speaker identity. When a writer adopts a voice distinct from her own, she is managing speaker/ethos — shaping how the audience perceives the source of the message. AP rhetorical analysis questions frequently ask students to analyze how the speaker's voice affects credibility and impact." },
+      { q: "Which scenario best illustrates the concept of audience constraints?", opts: ["A politician chooses a formal tone because she is addressing a live audience", "A novelist uses metaphors to make abstract ideas more vivid", "A columnist avoids mentioning gun control because her readership is deeply divided on the issue", "A student revises a thesis statement to make it more specific"], answer: 2, explain: "Constraints are the beliefs, attitudes, and circumstances of the audience that limit what a writer can effectively say. Avoiding a divisive issue because of audience values is a classic constraint. AP prompts often ask you to identify how constraints shaped a writer's choices — this is the 'audience' dimension of SOAPS analysis." }
+    ]
+  },
+  {
+    number: "II", roman: "II",
+    period: "The Appeals",
+    title: "Ethos, Pathos & Logos",
+    concepts: [
+      { title: "Ethos: The Appeal to Credibility", text: "Ethos is the speaker's attempt to establish trustworthiness and authority. It is built through credentials, fairness, shared values, and tone. Ethos can be conveyed explicitly ('as a doctor, I…') or implicitly through the sophistication and fairness of the argument itself." },
+      { title: "Pathos: The Appeal to Emotion", text: "Pathos engages the audience's emotions — fear, hope, sympathy, anger, pride. Effective pathos is not mere sentimentality; it uses concrete detail, vivid language, and well-chosen anecdote to make abstract stakes feel immediate. Pathos that overwhelms logic becomes manipulation." },
+      { title: "Logos: The Appeal to Logic", text: "Logos encompasses evidence, reasoning, and logical structure. It includes statistics, expert testimony, examples, and the logical relationships between claims. Strong logos also means avoiding logical fallacies. AP essay scorers reward students who can identify and evaluate logical reasoning." },
+      { title: "Kairos: Timing as Rhetoric", text: "Kairos is the right moment — the opportune time to make an argument. A perfectly constructed appeal delivered at the wrong moment fails. AP texts often reward attention to why a writer spoke when they did: a crisis, a milestone, or a turning point that made the audience receptive." }
+    ],
+    timeline: [
+      { year: "~350 BCE", event: "<strong>Aristotle codifies ethos, pathos, logos</strong> in Rhetoric, providing the framework that Western education has used ever since to teach persuasion." },
+      { year: "1841", event: "<strong>Frederick Douglass delivers his first abolitionist speech</strong> in Nantucket — a spontaneous demonstration of all three appeals that launches his public career." },
+      { year: "1963", event: "<strong>MLK's 'Letter from Birmingham Jail'</strong> — one of the most analyzed texts in AP Lang; a masterwork of ethos (minister, jailed for conscience), pathos (children attacked by fire hoses), and logos (structured refutation of each criticism)." },
+      { year: "2005", event: "<strong>David Foster Wallace's Kenyon commencement address</strong> ('This Is Water') demonstrates the power of ethos built through self-deprecation and vulnerability rather than credentials." },
+      { year: "2019", event: "<strong>Greta Thunberg's UN Climate Speech</strong> — a contemporary example studied for its radical pathos and unusual ethos built through youth and moral authority rather than expertise." }
+    ],
+    figures: [
+      { initials: "ML", name: "Martin Luther King Jr.", note: "Baptist minister and civil rights leader whose 'Letter from Birmingham Jail' (1963) is among the most analyzed texts in AP Lang history. King weaves ethos (ordained minister, philosophy scholar), logos (systematic refutation), and pathos (vivid images of racial violence) into a seamless whole." },
+      { initials: "JF", name: "Joan Didion", note: "Journalist and essayist whose cool, detached persona is itself an ethos strategy — presenting herself as a careful, undeceived observer. Her essays demonstrate how tone constructs credibility as powerfully as credentials." },
+      { initials: "TA", name: "Ta-Nehisi Coates", note: "Journalist and author whose 'Between the World and Me' (2015) deploys intimate pathos through the epistolary form (a letter to his son), grounding macro-level arguments about race in deeply personal narrative." },
+      { initials: "SO", name: "Susan B. Anthony", note: "Suffragist whose 1873 'On Women's Right to Vote' speech models logos-heavy rhetoric — a step-by-step legal and constitutional argument delivered in defiance of her criminal indictment for voting illegally." }
+    ],
+    questions: [
+      { q: "An author who opens an essay on climate change by noting that she has spent 20 years as a field researcher in the Arctic is primarily appealing to:", opts: ["Pathos, by making the issue feel personal and immediate", "Logos, by providing scientific data about Arctic conditions", "Ethos, by establishing professional credibility on the subject", "Kairos, by situating the argument in a timely environmental crisis"], answer: 2, explain: "Establishing professional credentials is a classic ethos move — it positions the speaker as an authority the audience should trust. AP students often confuse ethos with logos (evidence), but ethos is about the speaker's credibility, not the content of the argument." },
+      { q: "In MLK's 'Letter from Birmingham Jail,' King describes children being attacked by police dogs and fire hoses primarily to:", opts: ["Establish his own expertise as a civil rights scholar", "Provide logos through eyewitness testimony and legal evidence", "Generate pathos by making abstract injustice viscerally concrete", "Demonstrate kairos by referencing recent news events"], answer: 2, explain: "Concrete, emotionally charged imagery is pathos in action. King could have cited legal statistics; instead he chose images that make readers feel injustice rather than merely know about it. This is why AP rhetorical analysis prompts often ask how a writer 'makes the reader feel' — that's a pathos question." },
+      { q: "Which of the following represents a logical fallacy that would undermine an argument's logos?", opts: ["Using peer-reviewed studies to support a scientific claim", "Arguing that a policy must be wrong because a disliked politician supports it", "Acknowledging a counterargument before refuting it", "Providing multiple examples to illustrate a pattern"], answer: 1, explain: "This is an ad hominem fallacy — attacking the source rather than the argument. AP readers deduct points for arguments that rely on fallacies rather than evidence and reasoning. Other common fallacies to know: straw man, false dichotomy, slippery slope, hasty generalization, and appeal to authority." }
+    ]
+  },
+  {
+    number: "III", roman: "III",
+    period: "Style & Syntax",
+    title: "Diction, Syntax & Figurative Language",
+    concepts: [
+      { title: "Diction: Word Choice as Argument", text: "Every word choice is a rhetorical decision. Formal vs. colloquial, Latinate vs. Anglo-Saxon, abstract vs. concrete — each register signals something to the audience. AP analysis demands that you move beyond naming diction to explaining why a specific word choice serves the writer's purpose." },
+      { title: "Syntax: Sentences as Structure", text: "Sentence structure creates rhythm, emphasis, and tone. Periodic sentences build suspense; cumulative sentences front-load the point and pile on detail. Parallelism creates balance and memorability. Short sentences create urgency. AP prompts frequently ask you to analyze how syntax contributes to effect." },
+      { title: "Figurative Language & Imagery", text: "Metaphor, simile, personification, and analogy translate abstract ideas into sensory experience. Imagery engages the senses to make ideas vivid. AP analysis asks not just what the figure of speech is but what it implies about the subject and how it shapes the reader's understanding." },
+      { title: "Tone & Voice", text: "Tone is the writer's attitude toward subject and audience, conveyed through diction and syntax. Voice is the distinctive personality that emerges from a writer's style. AP essays reward students who can articulate tone with precision: not just 'serious' but 'weary and urgent' or 'formally indignant.'" }
+    ],
+    timeline: [
+      { year: "1863", event: "<strong>Gettysburg Address</strong> — Lincoln's 271 words demonstrate parallelism, anaphora, and the power of plain Anglo-Saxon diction. Still the most-analyzed piece of political rhetoric in AP curricula." },
+      { year: "1946", event: "<strong>George Orwell, 'Politics and the English Language'</strong> — a landmark essay arguing that vague, abstract language enables political manipulation. Sets up AP arguments about diction and clarity." },
+      { year: "1960s", event: "<strong>Tom Wolfe and New Journalism</strong> — writers import literary style devices (scene-setting, interior monologue, status details) into nonfiction, expanding what AP students analyze in nonfiction prose." },
+      { year: "1979", event: "<strong>Annie Dillard, Pilgrim at Tinker Creek (Pulitzer 1974)</strong> — a model text for AP analysis of figurative language, imagery, and how style creates a philosophical argument about observation." },
+      { year: "2015", event: "<strong>Roxane Gay, Bad Feminist</strong> — contemporary essays using code-switching diction and tonal complexity that challenge students to analyze voice as a rhetorical strategy." }
+    ],
+    figures: [
+      { initials: "AL", name: "Abraham Lincoln", note: "16th president whose Gettysburg Address (1863) and Second Inaugural are studied for masterful use of parallel structure, anaphora, and a deliberately plain, biblical diction that created gravity and universality." },
+      { initials: "GO", name: "George Orwell", note: "Author of 'Politics and the English Language' (1946), which argues directly that vague, euphemistic language corrupts thought and enables oppression. His 'six rules for clear writing' appear in countless AP classrooms." },
+      { initials: "AD", name: "Annie Dillard", note: "Nature writer and essayist whose lyrical, metaphor-dense prose (Pilgrim at Tinker Creek, 1974) demonstrates how figurative language can carry a philosophical argument — a key AP analysis skill." },
+      { initials: "JB", name: "James Baldwin", note: "Novelist and essayist whose 'Notes of a Native Son' and 'The Fire Next Time' are studied for their fusion of personal narrative and cultural argument, and for a syntax that builds long, rhythmically complex sentences toward emotional crescendos." }
+    ],
+    questions: [
+      { q: "A writer uses a series of short, fragmented sentences in the climax of an essay about surviving a natural disaster. The most likely purpose of this syntax is to:", opts: ["Show the writer's sophisticated command of grammatical variety", "Create a slow, reflective rhythm that allows the reader to contemplate the event", "Mimic the chaos and urgency of the experience being described", "Establish a formal, authoritative tone appropriate to the subject"], answer: 2, explain: "Syntax creates tempo and atmosphere. Short sentences speed up the reading rhythm, creating a pulse that mirrors urgency or chaos. AP analysis asks you to connect formal choices (short sentences) to rhetorical effects (urgency, disorientation) and then to purpose (making the reader feel what the writer felt)." },
+      { q: "Orwell argues in 'Politics and the English Language' that abstract, vague diction is dangerous primarily because:", opts: ["It confuses audiences who are not highly educated", "It makes writing less entertaining and more difficult to read", "It allows speakers to hide immoral ideas behind respectable-sounding language", "It violates the conventions of standard academic prose"], answer: 2, explain: "Orwell's central argument is that euphemism and abstraction are tools of political manipulation — 'pacification' for bombing villages, 'transfer of population' for ethnic cleansing. This is why AP prompts often ask about the effect of word choice on meaning: diction is never neutral." },
+      { q: "Anaphora — the repetition of a word or phrase at the beginning of successive clauses — primarily creates which of the following rhetorical effects?", opts: ["It introduces counterarguments in an organized, symmetrical format", "It builds rhythm and emotional intensity, creating a cumulative persuasive effect", "It establishes the speaker's scholarly expertise through careful definition", "It provides concrete evidence and specific detail to support a claim"], answer: 1, explain: "Anaphora creates momentum through repetition — think MLK's 'I have a dream… I have a dream…' or Lincoln's 'we cannot dedicate… we cannot consecrate… we cannot hallow.' Each repetition reinforces the idea and raises emotional stakes. On AP multiple choice, expect questions about the effect of specific syntactic devices like anaphora, asyndeton, and chiasmus." }
+    ]
+  },
+  {
+    number: "IV", roman: "IV",
+    period: "The Essay Types",
+    title: "Argument, Evidence & Synthesis",
+    concepts: [
+      { title: "The Argument Essay", text: "The AP argument essay asks you to develop a defensible claim about an issue and support it with evidence and reasoning. Strong arguments are specific, nuanced, and acknowledge complexity. AP scorers reward students who complicate their claims — not just 'yes' or 'no' but a sophisticated 'yes, and yet…'" },
+      { title: "Evidence & Commentary", text: "Evidence (facts, examples, quotations) never speaks for itself — commentary explains how the evidence supports the claim. The ratio matters: AP essays that are mostly evidence and thin on commentary score poorly. The analysis is the argument; evidence is fuel, not the engine." },
+      { title: "The Synthesis Essay", text: "The synthesis essay provides 6–7 sources and asks you to develop an argument that draws on at least three of them. The challenge is not to summarize sources but to use them as evidence for your own argument. Sources should converse with each other through your thesis — not stand side by side." },
+      { title: "Qualifying Claims & Counterargument", text: "The most sophisticated AP arguments acknowledge what the other side gets right before explaining why the writer's position is still more compelling. A counterargument paragraph shows intellectual honesty, strengthens ethos, and earns the highest holistic scores." }
+    ],
+    timeline: [
+      { year: "1776", event: "<strong>Declaration of Independence</strong> — a syllogistic argument (major premise: rights are inalienable; minor premise: the king has violated them; conclusion: independence is justified) that AP students analyze as a model of logos-driven structure." },
+      { year: "1848", event: "<strong>Seneca Falls Declaration of Sentiments</strong> — deliberately echoes the Declaration's structure as a rhetorical strategy, using a shared text to make an argument about who is included in its promises." },
+      { year: "1987", event: "<strong>AP English Language exam introduces the synthesis essay</strong> (officially added later in 2007) — reflecting growing emphasis on using multiple sources in argumentation." },
+      { year: "2007", event: "<strong>Synthesis essay officially added to AP Lang exam</strong> — students must read, evaluate, and synthesize multiple sources into a coherent argument of their own." },
+      { year: "Today", event: "<strong>AP exam format</strong>: 45 multiple-choice questions (1 hr) + 3 free-response essays (2 hrs 15 min) — synthesis, rhetorical analysis, and argument. Score of 3 or higher earns college credit at most institutions." }
+    ],
+    figures: [
+      { initials: "TJ", name: "Thomas Jefferson", note: "Primary author of the Declaration of Independence (1776), which AP students analyze as a model of logos-driven argumentation — a syllogistic structure grounded in Enlightenment premises about natural rights, with a list of evidence (grievances) and a clear conclusion." },
+      { initials: "SW", name: "Elizabeth Cady Stanton", note: "Primary author of the Declaration of Sentiments (1848), which weaponizes Jefferson's own structure and language — 'We hold these truths to be self-evident, that all men and women are created equal' — to argue for women's rights through synthesis of a shared text." },
+      { initials: "CS", name: "Carl Sagan", note: "Scientist and writer whose essays in The Demon-Haunted World demonstrate how to synthesize scientific evidence, historical example, and philosophical argument into accessible nonfiction — a model for the AP synthesis task." },
+      { initials: "MB", name: "Malcolm Gladwell", note: "Journalist whose essays (The Tipping Point, Outliers) are frequently used in AP synthesis prompts for their skill at weaving together social science research, anecdote, and argumentation — and for provoking debate about how far evidence actually supports claims." }
+    ],
+    questions: [
+      { q: "In an AP synthesis essay, the primary purpose of citing sources is to:", opts: ["Demonstrate that you have read and can summarize all provided materials", "Provide evidence that supports your own developed argument", "Show balance by representing every point of view in the source set", "Fill the required length of the essay with authoritative quotations"], answer: 1, explain: "Synthesis is not a summary or a report — it's an argument that uses sources as evidence. AP rubrics explicitly penalize essays that merely parade sources without using them to support a thesis. The essay should begin with your argument; sources are recruited in its service, not the other way around." },
+      { q: "A student writes: 'While stricter social media regulations may limit free expression in some cases, the documented harms of algorithmic amplification of misinformation outweigh those costs.' This sentence best demonstrates which argumentative skill?", opts: ["Providing concrete evidence through cited statistics", "Using anaphora to create emotional intensity", "Acknowledging a counterargument while maintaining a defensible position", "Establishing ethos through personal experience with the issue"], answer: 2, explain: "This sentence does the essential work of sophisticated AP argumentation: the 'while…' clause acknowledges a real objection (counterargument), and the main clause explains why the thesis still holds (qualification). AP rubrics call this a 'nuanced' argument and award the highest tier to essays that demonstrate this kind of complexity." },
+      { q: "Which of the following best distinguishes 'evidence' from 'commentary' in an argumentative essay?", opts: ["Evidence is always a direct quotation; commentary is always paraphrase", "Evidence presents the fact or example; commentary explains how it supports the claim", "Evidence comes from external sources; commentary comes from personal experience", "Evidence is used in body paragraphs; commentary belongs in the introduction"], answer: 1, explain: "Evidence is the raw material — a statistic, example, quotation, or anecdote. Commentary is the analytical work that explains the connection between the evidence and the thesis. AP graders consistently note that low-scoring essays are evidence-heavy and commentary-thin. The 'so what?' of any piece of evidence must be spelled out." }
+    ]
+  },
+  {
+    number: "V", roman: "V",
+    period: "Rhetorical Analysis",
+    title: "Analyzing How Writers Persuade",
+    concepts: [
+      { title: "What Rhetorical Analysis Is", text: "Rhetorical analysis is not a summary of what a text says — it's an argument about how the text works. Your thesis should name specific strategies and connect them to the writer's purpose and effect on the audience. 'Effective' or 'convincing' are too vague; strong thesis statements specify how and why." },
+      { title: "From Device to Effect to Purpose", text: "The structure of AP rhetorical analysis: identify a strategy → explain its effect on the reader → connect that effect to the writer's larger purpose. This three-part chain — device, effect, purpose — is the analytical engine. Naming the device alone earns no credit." },
+      { title: "Structure as Rhetoric", text: "How a text is organized is itself a rhetorical choice. Does the writer open with a concession? Build from personal anecdote to universal principle? Present an extended analogy before the argument? Structure creates expectation, suspense, and emphasis — and AP scorers expect you to analyze it." },
+      { title: "Reading Against the Grain", text: "Sophisticated AP analysis considers what a text does not say, whose voices are absent, and what assumptions the writer takes for granted. Noticing the text's silences and presuppositions is the mark of a college-level reader." }
+    ],
+    timeline: [
+      { year: "1729", event: "<strong>Jonathan Swift, 'A Modest Proposal'</strong> — the landmark AP irony text. Swift's persona proposes eating Irish babies to solve poverty; the gap between persona and author is the rhetorical argument. Analyzing irony is a perennial AP skill." },
+      { year: "1849", event: "<strong>Henry David Thoreau, 'Resistance to Civil Government'</strong> — foundational AP text for analyzing how personal narrative becomes political argument." },
+      { year: "1963", event: "<strong>MLK, 'Letter from Birmingham Jail'</strong> — written in the margins of a newspaper, this letter is perhaps the single most-analyzed text in AP Lang history for its complex rhetorical situation and multi-layered appeals." },
+      { year: "1970", event: "<strong>Gloria Steinem and Second-wave feminist essays</strong> — AP analysis of how writers challenge assumptions embedded in language itself (e.g., the generic 'he')." },
+      { year: "2021", event: "<strong>Amanda Gorman, 'The Hill We Climb'</strong> — inaugural poem added to AP curricula; raises questions about analyzing poetry as nonfiction rhetoric." }
+    ],
+    figures: [
+      { initials: "JS", name: "Jonathan Swift", note: "Irish satirist whose 'A Modest Proposal' (1729) is the signature AP irony text — a deadpan persona who argues for eating babies to solve Irish poverty. Students analyze how Swift's ironic strategy attacks his real target (British colonial indifference) through a horrifying speaker persona." },
+      { initials: "TH", name: "Henry David Thoreau", note: "Author of 'Resistance to Civil Government' (1849, later retitled 'Civil Disobedience'), which argues through personal narrative, analogy, and ethos — Thoreau's night in jail — that conscience must override unjust law. A model of argument-through-experience." },
+      { initials: "AG", name: "Amanda Gorman", note: "Poet and activist whose inaugural poem 'The Hill We Climb' (2021) is analyzed as rhetoric — using anaphora, extended metaphor, and a carefully constructed persona of hopeful realism to address a divided nation at a moment of crisis (kairos)." },
+      { initials: "MP", name: "Michelle Obama", note: "Former First Lady whose speeches and memoir Becoming are studied for their rhetorical construction of personal narrative — how autobiographical ethos and pathos are deployed in service of public argument." }
+    ],
+    questions: [
+      { q: "An AP rhetorical analysis thesis that states 'In her essay, the author uses rhetorical devices to effectively persuade her audience' is weak primarily because:", opts: ["It makes a claim that cannot be supported with textual evidence", "It fails to identify specific strategies or explain how they create specific effects", "It uses the word 'effectively,' which is a subjective judgment", "It does not mention the title of the essay or the author's full name"], answer: 1, explain: "The AP rubric's top-tier requires a thesis that makes a 'defensible claim about how the rhetorical choices contribute to the author's argument, purpose, or message.' A thesis that only says 'devices' without naming them, and 'persuade' without specifying how or what effect, earns no thesis credit." },
+      { q: "Swift's 'A Modest Proposal' derives its rhetorical power primarily from:", opts: ["The emotional sincerity of Swift's concern for Irish children's welfare", "The gap between the reasonable-sounding persona and the monstrous proposal he makes", "The detailed economic statistics Swift provides to support his calculations", "Swift's use of first-person testimony as a landlord in Ireland"], answer: 1, explain: "Irony works through distance — between what is said and what is meant, between the speaker and the author, between the proposal's calm logic and its horror. Swift's satire attacks British colonial attitudes by exposing their implicit logic: if you treat the Irish as less than human, why not eat them? Analyzing irony means analyzing that gap." },
+      { q: "A rhetorical analysis essay that spends three paragraphs describing what happens in the source text and one paragraph analyzing rhetoric is primarily failing to:", opts: ["Use sufficient evidence and quotation from the source text", "Focus on analysis rather than summary of the text's content", "Address the full range of rhetorical strategies in the text", "Maintain an objective, academic tone throughout the essay"], answer: 1, explain: "The most common AP rhetorical analysis error is summarizing instead of analyzing. AP rubrics explicitly state that 'merely describing' rhetorical choices without explaining their effect earns a low score. The test is always: am I explaining what the text says, or how it works?" }
+    ]
+  },
+  {
+    number: "VI", roman: "VI",
+    period: "Writing & Style",
+    title: "Voice, Revision & the Writing Process",
+    concepts: [
+      { title: "Writing as Thinking", text: "AP Lang treats writing not as a product but as a process of discovery. Writers find their argument through drafting and revision, not before it. Coming to a text with a fixed conclusion is less useful than writing toward a nuanced position. The essay exam rewards writers who think on paper." },
+      { title: "Developing a Writing Voice", text: "Voice is the product of consistent choices in diction, syntax, and persona. In AP writing, a distinctive voice — even on timed exams — signals confidence and investment. The highest-scoring essays read as if a real person with real opinions wrote them, not as if a student filled in a template." },
+      { title: "Revision as Argument Refinement", text: "Revision is not proofreading — it is re-seeing. In the AP exam context, this means reserving time to reread your thesis, sharpen your topic sentences, and strengthen your commentary. A single well-developed paragraph outscores three thin ones." },
+      { title: "Style as Ethical Choice", text: "Following Orwell, AP Lang asks whether style choices are honest. Bureaucratic language, jargon, and passive voice can obscure responsibility and agency. Developing a clear, direct style is not just an aesthetic choice — it's an intellectual and ethical commitment." }
+    ],
+    timeline: [
+      { year: "1946", event: "<strong>Orwell's six rules for writing</strong> published in 'Politics and the English Language' — never use a long word where a short one will do, cut any word that can be cut, prefer active to passive. Still the most-assigned style guide in AP classrooms." },
+      { year: "1959", event: "<strong>Strunk & White, The Elements of Style</strong> — 'Omit needless words.' The other foundational AP style text, valued for its concision and memorability." },
+      { year: "1982", event: "<strong>Peter Elbow, 'Freewriting'</strong> — composition theorists popularize prewriting and drafting processes. AP students learn that first drafts are thinking, not finished products." },
+      { year: "2000", event: "<strong>National Writing Project expands</strong> teacher training on process-based writing instruction; AP scores show correlation with explicit revision instruction." },
+      { year: "2023", event: "<strong>AP Exam digital transition</strong> — the exam moves toward digital submission, raising new questions about revision strategies in a typed environment." }
+    ],
+    figures: [
+      { initials: "EW", name: "E.B. White", note: "Co-author of The Elements of Style (1959) and author of elegant personal essays ('Once More to the Lake') that demonstrate his own rules in action — economy, clarity, and a precise personal voice." },
+      { initials: "TM", name: "Toni Morrison", note: "Nobel Prize-winning novelist whose Paris Review interview on writing process is a canonical AP text — discussing how she writes toward what she doesn't yet know, treating the blank page as discovery rather than performance." },
+      { initials: "DW", name: "David Foster Wallace", note: "Author whose essay 'Consider the Lobster' demonstrates a distinctive voice — discursive, footnote-heavy, self-interrogating — as a rhetorical strategy for establishing intimacy and intellectual honesty with readers." },
+      { initials: "MO", name: "Mary Oliver", note: "Poet and essayist whose nature writing is studied for its commitment to precise observation as an ethical practice — the idea that accurate, attentive language is a moral choice, not just an aesthetic one." }
+    ],
+    questions: [
+      { q: "Orwell's rule 'Never use a long word where a short one will do' is primarily a recommendation about:", opts: ["Varying sentence length to maintain the reader's interest", "Choosing diction that prioritizes clarity over the performance of erudition", "Using Anglo-Saxon words rather than words with Latin or French origins", "Limiting vocabulary to ensure accessibility for all readers"], answer: 1, explain: "Orwell's rules are ultimately about honesty — avoiding the use of ornate language to impress or obscure. Using a short, plain word when it suffices is a claim that you are writing to communicate, not to impress. AP essays that use inflated vocabulary without precision often score poorly; clarity of expression is clarity of thought." },
+      { q: "On the AP exam, a student who writes three short body paragraphs rather than two developed ones will most likely:", opts: ["Earn a higher score by demonstrating more range of analytical thinking", "Earn a lower score because AP rubrics reward depth of analysis over quantity", "Earn the same score, since quality and quantity are weighted equally", "Earn a higher score if each paragraph addresses a different rhetorical device"], answer: 1, explain: "AP rubrics consistently reward 'well-developed' analysis. A single paragraph that identifies a strategy, explains its effect in detail, and connects it clearly to purpose earns more than three thin paragraphs that only name devices. The scoring rubric's highest tier requires 'adequate' and 'thorough' support — depth, not breadth." },
+      { q: "Which of the following best describes the difference between 'editing' and 'revision' in the writing process?", opts: ["Editing addresses large-scale issues of argument and structure; revision addresses grammar and mechanics", "Revision addresses large-scale issues of argument and structure; editing addresses grammar and mechanics", "Revision is only appropriate for essays, while editing is only appropriate for creative writing", "Editing is the first step in the process; revision is the final step before submission"], answer: 1, explain: "Revision (re-vision = seeing again) involves rethinking thesis, structure, argument, and evidence — the big picture. Editing addresses surface-level issues: grammar, punctuation, word choice. On an AP timed exam, spending all remaining time fixing commas instead of strengthening the thesis is a common and costly mistake." }
+    ]
+  }
+];
+
+let currentPage = 'cover';
+let figureOpen = {};
+let quizAnswered = {};
+
+function buildSidebar() {
+  const container = document.getElementById('sidebarUnits');
+  units.forEach((u, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'sidebar-btn';
+    btn.id = `sidebar-unit-${i}`;
+    btn.innerHTML = `
+      <span class="sidebar-num">${u.roman}</span>
+      <div>
+        <div class="sidebar-unit-name">${u.title}</div>
+        <div class="sidebar-period">${u.period}</div>
+      </div>
+    `;
+    btn.onclick = () => showUnit(i);
+    container.appendChild(btn);
+  });
+}
+
+function buildCoverGrid() {
+  const grid = document.getElementById('coverGrid');
+  units.forEach((u, i) => {
+    const card = document.createElement('div');
+    card.className = 'cover-unit-card';
+    card.innerHTML = `
+      <div class="cover-unit-card-num">Unit ${u.roman}</div>
+      <div class="cover-unit-card-title">${u.title}</div>
+      <div class="cover-unit-card-period">${u.period}</div>
+    `;
+    card.onclick = () => showUnit(i);
+    grid.appendChild(card);
+  });
+}
+
+function buildUnitPanels() {
+  const container = document.getElementById('unitPanels');
+  units.forEach((u, ui) => {
+    figureOpen[ui] = null;
+    quizAnswered[ui] = {};
+
+    const panel = document.createElement('div');
+    panel.className = 'unit-panel';
+    panel.id = `unit-panel-${ui}`;
+
+    const conceptsHtml = u.concepts.map(c => `
+      <div class="concept-card">
+        <h4>${c.title}</h4>
+        <p>${c.text}</p>
+      </div>
+    `).join('');
+
+    const timelineHtml = u.timeline.map((t, ti) => `
+      <div class="timeline-row">
+        <div class="timeline-year">${t.year}</div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-connector"></div>
+        </div>
+        <div class="timeline-event">${t.event}</div>
+      </div>
+    `).join('');
+
+    const figuresHtml = u.figures.map((f, fi) => `
+      <div>
+        <div class="figure-pill" id="pill-${ui}-${fi}" onclick="toggleFigure(${ui},${fi})">
+          <div class="figure-avatar">${f.initials}</div>
+          <span class="figure-name">${f.name}</span>
+        </div>
+        <div class="figure-detail" id="fig-${ui}-${fi}"><strong>${f.name}:</strong> ${f.note}</div>
+      </div>
+    `).join('');
+
+    const quizHtml = u.questions.map((q, qi) => `
+      <div class="quiz-q" id="qq-${ui}-${qi}">
+        <div class="quiz-q-text">${qi+1}. ${q.q}</div>
+        <div class="quiz-options">
+          ${q.opts.map((o,oi) => `
+            <button class="quiz-option" id="qo-${ui}-${qi}-${oi}" onclick="answerQ(${ui},${qi},${oi})">
+              <span class="quiz-letter">${['A','B','C','D'][oi]}</span>${o}
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-explain" id="qe-${ui}-${qi}">${q.explain}</div>
+      </div>
+    `).join('');
+
+    panel.innerHTML = `
+      <div class="unit-header">
+        <div class="unit-num-large">${u.roman}</div>
+        <div class="unit-meta-block">
+          <div class="unit-period-badge">${u.period}</div>
+          <div class="unit-title">${u.title}</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(${ui},'concepts',this)">Key Concepts</button>
+        <button class="tab-btn" onclick="switchTab(${ui},'timeline',this)">Landmark Texts</button>
+        <button class="tab-btn" onclick="switchTab(${ui},'figures',this)">Key Writers</button>
+        <button class="tab-btn" onclick="switchTab(${ui},'quiz',this)">Practice Quiz</button>
+      </div>
+
+      <div class="tab-content active" id="tab-${ui}-concepts">
+        <div class="section-label">Core concepts for this unit</div>
+        <div class="concepts-grid">${conceptsHtml}</div>
+      </div>
+
+      <div class="tab-content" id="tab-${ui}-timeline">
+        <div class="section-label">Landmark texts & historical milestones</div>
+        <div class="timeline-list">${timelineHtml}</div>
+      </div>
+
+      <div class="tab-content" id="tab-${ui}-figures">
+        <div class="section-label">Select a writer to read their profile</div>
+        <div class="figures-pills">${figuresHtml}</div>
+      </div>
+
+      <div class="tab-content" id="tab-${ui}-quiz">
+        <div class="section-label">Three AP-style questions — select an answer to reveal the explanation</div>
+        <div>${quizHtml}</div>
+      </div>
+
+      <div class="prev-next">
+        <button class="nav-btn" onclick="showUnit(${ui-1})" ${ui===0?'disabled':''}>← Unit ${ui>0?units[ui-1].roman:''}</button>
+        <button class="nav-btn" onclick="showUnit(${ui+1})" ${ui===units.length-1?'disabled':''}>Unit ${ui<units.length-1?units[ui+1].roman:''} →</button>
+      </div>
+    `;
+
+    container.appendChild(panel);
+  });
+}
+
+function showPage(page, btn) {
+  document.getElementById('page-cover').style.display = page === 'cover' ? 'block' : 'none';
+  document.querySelectorAll('.unit-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+}
+
+function showUnit(i) {
+  if (i < 0 || i >= units.length) return;
+  document.getElementById('page-cover').style.display = 'none';
+  document.querySelectorAll('.unit-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`unit-panel-${i}`).classList.add('active');
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`sidebar-unit-${i}`).classList.add('active');
+  currentPage = `unit-${i}`;
+  window.scrollTo(0, 0);
+}
+
+function switchTab(ui, tab, btn) {
+  const panel = document.getElementById(`unit-panel-${ui}`);
+  panel.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  panel.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${ui}-${tab}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleFigure(ui, fi) {
+  const detail = document.getElementById(`fig-${ui}-${fi}`);
+  const pill = document.getElementById(`pill-${ui}-${fi}`);
+  const wasOpen = figureOpen[ui] === fi;
+
+  if (figureOpen[ui] !== null) {
+    document.getElementById(`fig-${ui}-${figureOpen[ui]}`).classList.remove('visible');
+    document.getElementById(`pill-${ui}-${figureOpen[ui]}`).classList.remove('open');
+  }
+
+  if (!wasOpen) {
+    detail.classList.add('visible');
+    pill.classList.add('open');
+    figureOpen[ui] = fi;
+  } else {
+    figureOpen[ui] = null;
+  }
+}
+
+function answerQ(ui, qi, oi) {
+  if (quizAnswered[ui][qi]) return;
+  quizAnswered[ui][qi] = true;
+
+  const correct = units[ui].questions[qi].answer;
+  const opts = document.querySelectorAll(`[id^="qo-${ui}-${qi}-"]`);
+  const explain = document.getElementById(`qe-${ui}-${qi}`);
+
+  opts.forEach((o, i) => {
+    o.classList.add('disabled');
+    if (i === correct) {
+      o.classList.add(oi === correct ? 'correct' : 'reveal-correct');
+    } else if (i === oi) {
+      o.classList.add('incorrect');
+    }
+  });
+  explain.classList.add('visible');
+}
+
+buildSidebar();
+buildCoverGrid();
+buildUnitPanels();
+</script>
+</body>
+</html>
